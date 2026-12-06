@@ -6,3 +6,5 @@
 @media(max-width:1000px){.home-modules{grid-template-columns:1fr}.study-panel{gap:18px;padding:20px}.study-progress{padding-left:18px}}
 @media(max-width:720px){.home-title{align-items:start;flex-direction:column;gap:10px;margin-bottom:16px}.study-panel{grid-template-columns:1fr;gap:20px;padding:18px}.study-progress{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.home-modules .lesson-row{grid-template-columns:28px minmax(0,1fr)}.home-modules .lesson-row .pill{grid-column:2;justify-self:start}.home-modules .module{padding:14px}.section-head{align-items:flex-start}.section-head .muted{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.tools label{font-size:13px;font-weight:650;white-space:nowrap}.tools select{min-width:0;max-width:100%;flex:1}.content ol li{margin:8px 0}.content p{white-space:pre-line}#practice-select,#teacher-select{max-width:100%;width:100%}
