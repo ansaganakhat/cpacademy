@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('coach','student')), key_hash TEXT UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS progress(user_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE, payload TEXT NOT NULL, updated INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS submissions(id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES accounts(id), lesson INTEGER NOT NULL, problem TEXT NOT NULL, language TEXT NOT NULL CHECK(language IN ('python','cpp')), source TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'QUEUED', passed INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, claimed INTEGER, lease TEXT, finished INTEGER, message TEXT NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS submissions_queue ON submissions(status,created);
+CREATE INDEX IF NOT EXISTS submissions_user ON submissions(user_id,created);
+CREATE TABLE IF NOT EXISTS judge_config(id INTEGER PRIMARY KEY CHECK(id=1), token_hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS login_limits(ip TEXT PRIMARY KEY, window INTEGER NOT NULL, attempts INTEGER NOT NULL);

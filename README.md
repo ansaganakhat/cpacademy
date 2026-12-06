@@ -28,3 +28,7 @@
 ## Дамыту тәртібі
 
 Қолданыстағы оқу мазмұнын сақтаңыз; әр өзгерісте нақты қажеттілікке сай ең аз кодты қосыңыз. Интерфейс үшін нақты оқу әрекетіне басымдық беріңіз, жалған көрсеткіштер мен сәндік баннерлерден аулақ болыңыз. Дизайн мен мазмұнды бөлек тексеріңіз. Сабақ қосу стандарты: docs/LESSON_STANDARD.md.
+
+## v0.4 Free infrastructure
+
+Cloudflare Workers + D1 (no Supabase). Server API: https://cpacademy-api.ansaganakhat.workers.dev . See docs/FREE_SETUP.md. Student progress is self-reported; judge sample results are separate. The browser stores a short-lived session token in sessionStorage; no login or judge credentials belong in Git. Code execution requires a dedicated Docker host.
